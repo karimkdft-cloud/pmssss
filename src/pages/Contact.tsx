@@ -1,121 +1,50 @@
-import { useState, FormEvent } from "react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import Reveal from "@/components/Reveal";
+import { company } from "@/lib/company";
 
-const Contact = () => {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  return (
-    <Layout>
-      {/* Page Title */}
-      <section className="py-20 md:py-24 bg-background">
-        <div className="container mx-auto px-4 md:px-8 text-center">
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-purple-400 italic">
-            What can we do for you?
-          </h1>
-        </div>
-      </section>
-
-      {/* Form + Contact */}
-      <section className="bg-gradient-to-r from-sage to-sage/30">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="grid md:grid-cols-2 gap-0">
-            {/* Left: Form */}
-            <div className="py-16 md:py-20 md:pr-16">
-              {submitted ? (
-                <div className="bg-background/60 rounded-2xl p-8 text-center">
-                  <div className="text-5xl mb-4">✅</div>
-                  <h2 className="font-display text-2xl font-bold text-navy-900 mb-2">Message sent!</h2>
-                  <p className="text-muted-foreground">We'll get back to you within 24 hours.</p>
-                </div>
+const Contact = () => (
+  <Layout>
+    <section className="bg-gradient-to-br from-brand-blue-soft to-brand-green-soft py-20 text-center">
+      <div className="container mx-auto px-4 animate-fade-in-up">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-brand-blue mb-4">Contact Us</h1>
+        <p className="text-muted-foreground">Call or message us to discuss your property's needs.</p>
+      </div>
+    </section>
+    <section className="py-20">
+      <div className="container mx-auto px-4 md:px-8 grid md:grid-cols-3 gap-6 max-w-5xl">
+        {[
+          { icon: MapPin, title: "Office", body: company.address.join(" "), href: undefined },
+          { icon: Phone, title: "Call us", body: company.phoneDisplay, href: company.phoneHref },
+          { icon: MessageCircle, title: "WhatsApp", body: company.phoneDisplay, href: company.whatsappHref },
+        ].map(({ icon: Icon, title, body, href }, i) => (
+          <Reveal key={title} delay={i * 100}>
+            <div className="h-full text-center bg-card border border-border rounded-3xl p-8 hover:-translate-y-1 hover:shadow-xl transition-all">
+              <span className="w-14 h-14 mx-auto rounded-full bg-brand-green text-primary-foreground flex items-center justify-center mb-4"><Icon className="w-6 h-6" /></span>
+              <h2 className="font-bold text-brand-blue mb-2">{title}</h2>
+              {href ? (
+                <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="text-muted-foreground hover:text-brand-green font-medium">{body}</a>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-8">
-                  <div>
-                    <label className="block text-muted-foreground mb-1 text-sm">Name</label>
-                    <input
-                      required
-                      type="text"
-                      placeholder="Type your name here"
-                      className="w-full border-0 border-b border-navy-900/20 focus:border-navy-900 bg-transparent px-0 py-2 text-sm text-navy-900 placeholder:text-navy-900/30 outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-muted-foreground mb-1 text-sm">E-mail address</label>
-                    <input
-                      required
-                      type="email"
-                      placeholder="Type your emailaddress here"
-                      className="w-full border-0 border-b border-navy-900/20 focus:border-navy-900 bg-transparent px-0 py-2 text-sm text-navy-900 placeholder:text-navy-900/30 outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-muted-foreground mb-1 text-sm">Phone number</label>
-                    <input
-                      required
-                      type="tel"
-                      placeholder="Type your phone number here"
-                      className="w-full border-0 border-b border-navy-900/20 focus:border-navy-900 bg-transparent px-0 py-2 text-sm text-navy-900 placeholder:text-navy-900/30 outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-muted-foreground mb-1 text-sm">Message</label>
-                    <textarea
-                      required
-                      rows={3}
-                      placeholder="Type your message here"
-                      className="w-full border-0 border-b border-navy-900/20 focus:border-navy-900 bg-transparent px-0 py-2 text-sm text-navy-900 placeholder:text-navy-900/30 outline-none transition-colors resize-none"
-                    />
-                  </div>
-                  <div className="flex justify-end">
-                    <button
-                      type="submit"
-                      className="bg-purple-500 hover:bg-purple-600 text-white font-medium px-8 py-2.5 rounded-full transition-colors text-sm"
-                    >
-                      Send
-                    </button>
-                  </div>
-                </form>
+                <p className="text-muted-foreground">{body}</p>
               )}
             </div>
-
-            {/* Right: Contact Info + Map */}
-            <div className="py-16 md:py-20 md:pl-16">
-              <h2 className="font-display text-2xl font-bold text-navy-900 mb-6 italic">Visit us</h2>
-              <div className="space-y-1 text-sm text-muted-foreground mb-2">
-                <p>1250 Market Street, Suite 400</p>
-                <p>San Francisco, CA 94102</p>
-              </div>
-              <div className="space-y-1 text-sm text-muted-foreground mt-4">
-                <p>415-789-2200</p>
-                <p>info@apexinjurylaw.com</p>
-              </div>
-
-              <h3 className="font-display text-lg font-semibold text-navy-900 mt-10 mb-3 italic">On the map</h3>
-              <div className="rounded-xl overflow-hidden h-48">
-                <iframe
-                  title="Map showing Apex Injury Advocates office location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0!2d-122.4194!3d37.7749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ2JzI5LjYiTiAxMjLCsDI1JzA5LjgiVw!5e0!3m2!1sen!2sus!4v1"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-            </div>
-          </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="container mx-auto px-4 md:px-8 max-w-5xl mt-10">
+        <div className="rounded-3xl overflow-hidden h-80 border border-border">
+          <iframe
+            title="PMS office location"
+            src="https://www.google.com/maps?q=Mazar+Road,+Uttar+Khan,+Dhaka+1230&output=embed"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            loading="lazy"
+          />
         </div>
-      </section>
-
-      {/* Color band */}
-      <div className="h-4 bg-sage" />
-    </Layout>
-  );
-};
+      </Reveal>
+    </section>
+  </Layout>
+);
 
 export default Contact;
