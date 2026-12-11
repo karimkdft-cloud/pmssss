@@ -28,6 +28,7 @@ const Footer = () => (
           <Link to="/about-us" className="hover:text-primary-foreground">About Us</Link>
           <Link to="/services" className="hover:text-primary-foreground">Services</Link>
           <Link to="/contact" className="hover:text-primary-foreground">Contact</Link>
+          <Link to="/faq" className="hover:text-primary-foreground">FAQs</Link>
         </div>
       </div>
     </div>

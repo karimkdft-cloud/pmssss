@@ -15,9 +15,15 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        display: ['DM Sans', 'Inter', 'sans-serif'],
       },
       colors: {
+        "brand-blue": "hsl(var(--brand-blue))",
+        "brand-blue-soft": "hsl(var(--brand-blue-soft))",
+        "brand-green": "hsl(var(--brand-green))",
+        "brand-green-light": "hsl(var(--brand-green-light))",
+        "brand-green-soft": "hsl(var(--brand-green-soft))",
+        "brand-red": "hsl(var(--brand-red))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
