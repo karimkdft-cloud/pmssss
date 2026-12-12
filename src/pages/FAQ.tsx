@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
-import { company, services } from "@/lib/company";
+import { company } from "@/lib/company";
 
 const faqs = [
   {
